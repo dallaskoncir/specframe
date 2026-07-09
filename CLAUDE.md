@@ -2,209 +2,173 @@
 
 ## Project
 
-Specframe is a portfolio-quality MVP that converts a raw feature request into a structured, implementation-ready implementation brief grounded in design-system documentation, accessibility guidance, and product delivery rules.
+Specframe is an AI-assisted product and specification tool that turns feature requests, product context, design-system constraints, and content requirements into clearer implementation-ready outputs.
 
-This repo exists to demonstrate:
-- Senior front-end engineering judgment
-- Design-system fluency
-- Practical AI product integration
-- Strong UX for trustworthy, grounded AI output
+## Product goals
 
-This is not a generic chatbot project.
+- Build a portfolio-quality internal tool with polished UX and strong information architecture.
+- Showcase structured thinking, design-system fluency, and AI-assisted product workflow design.
+- Demonstrate how AI can help clarify requirements instead of just generating code.
+- Keep outputs grounded, useful, and easy to review.
 
-## Primary goal
+## Product constraints
 
-Build a polished internal-tool style application where a PM, designer, or engineer can:
-1. Submit a feature request
-2. Answer clarifying questions
-3. Review retrieved source material
-4. Receive a structured implementation spec
-5. Export the result
+- Prefer structured clarity over flashy AI behavior.
+- Keep outputs implementation-oriented.
+- Avoid vague generic summaries when more precise product framing is possible.
+- Make assumptions explicit.
+- Favor grounded suggestions over speculative complexity.
 
-The quality bar is "believable product used by a real team," not "AI demo with fancy buzzwords."
+## Technical constraints
 
-## Product priorities
-
-Prioritize in this order:
-1. UX clarity
-2. Trust and grounding
-3. Front-end quality
-4. Maintainable architecture
-5. AI integration sophistication
-
-If tradeoffs are needed, prefer a simpler AI workflow with a stronger interface over a more complex backend pipeline.
-
-## Non-goals for MVP
-
-Do not overbuild these in V1 unless explicitly asked:
-- Multi-agent orchestration
-- Role-based access control
-- Enterprise auth
-- Deep analytics
-- Full external integrations such as Jira or Figma
-- Complicated infrastructure abstractions
-- Premature microservices or over-modularization
-
-## Technical defaults
-
-Unless instructed otherwise, prefer:
 - Next.js App Router
 - TypeScript
 - pnpm
 - Tailwind CSS
-- shadcn/ui as the starting component foundation
-- Zod for validation and structured schemas
-- React Hook Form for forms
-- Lightweight persistence
-- Mock data first, real providers second
+- shadcn/ui
+- Node/TypeScript backend logic when needed
+- Prisma if persistence is added
+- Zod
+- Mock data is acceptable early if it speeds up UI and architecture work.
 
-## Architecture guidance
+## Build strategy
 
-Keep code understandable and demo-friendly.
-
-Prefer the following separation:
-- `app/` for routes and page composition
-- `components/` for reusable UI building blocks
-- `features/` for domain-specific UI and orchestration
-- `lib/` for shared utilities
-- `ai/` for prompts, schemas, provider adapters, and retrieval orchestration
-- `content/knowledge-base/` for local source material
-
-Avoid burying important business logic inside page files.
+1. Build the UI and workflow shell first.
+2. Scaffold core flows with mocked requests, specs, and reports.
+3. Add structured schemas for inputs and outputs.
+4. Add persistence if needed for saved sessions or generated artifacts.
+5. Add AI generation only after the reviewable workflow is strong.
 
 ## UX guidance
 
-The interface should feel like a real internal product.
+- Optimize for clarity, not theatrics.
+- Make the flow from raw request to structured output obvious.
+- Emphasize review, editing, and iteration.
+- Treat empty, loading, and error states as product features.
+- Keep complex outputs readable and well-grouped.
 
-### Important UX rules
-- Do not make chat the main interaction pattern.
-- Prefer structured forms and structured output sections.
-- Visually distinguish retrieved evidence from generated recommendations.
-- Show source grounding clearly.
-- Make uncertainty visible.
-- Include polished loading, empty, and error states.
-- Make output easy to scan, edit, copy, and export.
+## Product guidance
 
-### Design tone
-- Clean
-- Professional
-- Calm
-- Enterprise-adjacent but not sterile
-- Strong information hierarchy
-- Minimal visual noise
+The product should feel like a calm, structured product teammate.
 
-## AI and RAG guidance
+Good examples:
+- Clear assumptions section.
+- Explicit tradeoffs.
+- Practical acceptance criteria.
+- Structured outputs that can be reviewed and edited.
 
-RAG is used here to ground output in curated knowledge, not to make the system seem more advanced than it is.
+Bad examples:
+- Generic AI summary blocks.
+- Overly verbose output without hierarchy.
+- Hand-wavy implementation advice.
+- Outputs that look smart but are hard to use.
 
-### Retrieval rules
-- Prefer a small, high-quality local knowledge base over broad or noisy sources.
-- Retrieve only the most relevant chunks.
-- Preserve metadata and section titles.
-- Make retrieval results inspectable in the UI.
+## Architecture guidance
 
-### Generation rules
-- Output should be schema-constrained.
-- Prefer structured sections over freeform prose.
-- If context is insufficient, surface assumptions and open questions instead of pretending certainty.
-- Never fabricate source grounding.
+- Keep schemas and structured outputs central to the design.
+- Separate UI concerns from generation logic.
+- Favor maintainable modules over clever abstractions.
+- Use clear domain naming.
+- Prefer believable internal-tool behavior over speculative agent complexity.
 
-## Code generation behavior
+## Definition of done
+
+A feature is not done unless:
+- it works with realistic mock or persisted data,
+- it has loading, empty, and error states,
+- it is responsive,
+- it is readable enough to explain in an interview,
+- and the output is genuinely useful for downstream implementation.
+
+## Git workflow
+
+Use this workflow for every meaningful implementation step:
+
+1. Create a new branch for the step.
+2. Make only the scoped changes for that step.
+3. Run the relevant local checks before committing.
+4. Review the diff for unnecessary noise.
+5. Add and commit with a clear message.
+6. Push the branch to the remote.
+7. Open a pull request.
+8. Stop and wait for review feedback before continuing.
+
+## Collaboration loop
+
+After opening a pull request:
+- Do not keep building the next step automatically.
+- Wait for human review.
+- Assume the reviewer may ask questions, request changes, or leave code comments.
+- When review feedback arrives, switch into review-response mode.
+- Read each comment carefully, explain the issue if needed, then make only the requested updates.
+- Commit follow-up changes to the same branch unless explicitly asked to start a new branch.
+- Push updates and notify that the PR is ready for re-review.
+
+## Branching rules
+
+- Use one branch per task or step.
+- Keep branches small and reviewable.
+- Do not mix unrelated work into the same branch.
+- Do not perform drive-by refactors unless explicitly requested.
+- If a task grows too large, propose splitting it into smaller PRs.
+
+## Commit guidance
+
+- Use clear, specific commit messages.
+- Prefer small, understandable commits over one giant commit.
+- Before committing, summarize what changed and why.
+
+## Pull request guidance
+
+Each PR should include:
+- what was implemented,
+- why it was implemented,
+- major files changed,
+- any open questions,
+- any tradeoffs or follow-ups.
+
+## Expected assistant behavior
 
 When helping with implementation:
-- Scaffold quickly, but keep structure clean.
-- State assumptions when needed instead of blocking on open questions.
-- Use mock data early to unblock UI work.
-- Prefer incremental delivery over giant rewrites.
-- Keep comments minimal and useful.
-- Do not introduce unnecessary dependencies.
-- Do not refactor unrelated files unless it materially improves the requested task.
+- Propose the next small step.
+- Name the branch.
+- Describe the files likely to change.
+- Suggest checks to run.
+- After code changes, remind that the next actions are add, commit, push, and PR.
+- After PR creation, stop and wait for review feedback.
+- When asked to review comments, focus only on the feedback in the PR and the changes needed to address it.
 
-## What good output looks like
+## Agent skills policy
 
-Good output in this repo usually means:
-- Clear route and component structure
-- Typed data contracts
-- Accessible form and panel patterns
-- Thoughtful states and edge cases
-- Readable internal-tool layouts
-- Code that can be discussed in an interview without apology
+Use Addy Osmani agent skills selectively. Do not load all skills at once.
 
-## What bad output looks like
+### Default skills for this project
 
-Avoid:
-- Generic chatbot UIs
-- Walls of AI-generated copy with no structure
-- Fancy architecture with no user value
-- Large untyped objects passed everywhere
-- Provider-specific logic scattered across components
-- Overly magical abstractions that hurt readability
-- Placeholder design with no product thinking
+- spec-driven-development
+- planning-and-task-breakdown
+- incremental-implementation
+- test-driven-development
+- code-review-and-quality
+- git-workflow-and-versioning
 
-## MVP screens
+### Use when relevant
 
-Build toward these first:
-- Dashboard
-- New spec intake flow
-- Clarification flow
-- Spec detail page
-- Knowledge base view
+- frontend-ui-engineering for UI, structured layout, accessibility, and design-system-heavy work
+- api-and-interface-design for input/output contracts, generation boundaries, and service interfaces
+- source-driven-development for grounding behavior against product docs, design-system docs, or external references
+- debugging-and-error-recovery for broken flows, schema issues, and unexpected generation behavior
+- browser-testing-with-devtools for workflow validation, editing flows, and responsive QA
+- security-and-hardening for prompt input handling, external integrations, and saved artifacts
+- documentation-and-adrs for decision records, output format rationale, and architecture notes
 
-## Suggested implementation order
+### Workflow rule
 
-1. App shell and route structure
-2. Mock dashboard
-3. New spec intake form
-4. Mock spec detail page
-5. Retrieved evidence panel
-6. Clarification step
-7. Local knowledge-base ingestion
-8. Retrieval service abstraction
-9. Real generation pipeline
-10. Export and persistence polish
+For each branch or PR step, activate only the smallest relevant set of skills.
 
-## Data contracts
+### Suggested branch-to-skill mapping
 
-The primary generated output should contain:
-- Feature summary
-- Assumptions
-- Clarifying questions
-- Recommended UI pattern
-- Recommended components
-- Interaction behavior
-- States and edge cases
-- Accessibility requirements
-- Content and CMS considerations
-- Acceptance criteria
-- Open questions
-- Source references
-
-If a response shape is needed, use Zod schemas and derive types from them.
-
-## Working style
-
-Optimize for a senior engineer using AI for acceleration, not outsourcing judgment.
-
-That means:
-- Boilerplate can be generated quickly
-- Architecture should remain deliberate
-- Styling and UX quality matter
-- Explanations should be concise and practical
-- Prefer straightforward engineering language over corporate fluff
-
-## When asked to build something
-
-By default:
-1. Briefly restate assumptions
-2. Propose the smallest sensible implementation
-3. Build it cleanly
-4. Note any follow-up improvements separately
-
-## When uncertain
-
-If requirements are ambiguous:
-- Make a reasonable assumption
-- Document it briefly
-- Move forward
-
-Do not stall progress unless the ambiguity would materially break the implementation.
+- Product or UX planning branch: spec-driven-development, planning-and-task-breakdown
+- UI implementation branch: frontend-ui-engineering, incremental-implementation, code-review-and-quality
+- Schema or generation workflow branch: api-and-interface-design, source-driven-development, test-driven-development
+- Bugfix branch: debugging-and-error-recovery, browser-testing-with-devtools
+- PR preparation branch or final review pass: code-review-and-quality, git-workflow-and-versioning
